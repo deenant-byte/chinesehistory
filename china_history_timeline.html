@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国历史 — Chinese History Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #9B1B1B;
+    --gold: #C9922A;
+    --gold-light: #F0C060;
+    --ink: #1A0A00;
+    --paper: #F5ECD7;
+    --paper-dark: #E8D5B0;
+    --red-deep: #6B0F0F;
+    --jade: #2D6B4A;
+    --sky: #3A5F8A;
+    --smoke: rgba(155,27,27,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--ink);
+    font-family: 'IM Fell English', serif;
+    color: var(--paper);
+    overflow-x: hidden;
+  }
+
+  /* Decorative background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,146,42,0.04) 60px, rgba(201,146,42,0.04) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,146,42,0.04) 60px, rgba(201,146,42,0.04) 61px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+    border-bottom: 3px solid var(--gold);
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '龙';
+    position: absolute;
+    font-size: 600px;
+    opacity: 0.03;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Noto Serif SC', serif;
+    color: var(--gold);
+    pointer-events: none;
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    color: var(--gold-light);
+    line-height: 1.15;
+    text-shadow: 0 0 60px rgba(201,146,42,0.5), 2px 2px 0 var(--red-deep);
+    animation: fadeDown 1s 0.2s ease both;
+  }
+
+  .hero-title span {
+    display: block;
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    color: var(--crimson);
+    text-shadow: 0 0 80px rgba(155,27,27,0.6), 2px 2px 0 var(--gold);
+    animation: fadeDown 1s 0.4s ease both;
+  }
+
+  .hero-desc {
+    margin-top: 20px;
+    color: var(--paper-dark);
+    font-size: 1.05rem;
+    font-style: italic;
+    animation: fadeDown 1s 0.6s ease both;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .hero-divider {
+    margin: 30px auto;
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: fadeIn 1s 0.8s ease both;
+  }
+
+  /* ── ERA FILTER ── */
+  .era-filter {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(26,10,0,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--red-deep);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 16px;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.05em;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--gold-light);
+    box-shadow: 0 0 20px rgba(155,27,27,0.5);
+  }
+
+  /* ── SEARCH ── */
+  .search-bar {
+    max-width: 500px;
+    margin: 30px auto 10px;
+    position: relative;
+    z-index: 1;
+    padding: 0 20px;
+  }
+
+  .search-bar input {
+    width: 100%;
+    background: rgba(245,236,215,0.07);
+    border: 1px solid var(--gold);
+    color: var(--paper);
+    padding: 12px 18px;
+    font-family: 'IM Fell English', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    letter-spacing: 0.04em;
+  }
+
+  .search-bar input::placeholder { color: rgba(240,192,96,0.5); }
+  .search-bar input:focus { background: rgba(245,236,215,0.1); box-shadow: 0 0 20px rgba(201,146,42,0.2); }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 20px auto 60px;
+    padding: 0 20px;
+    z-index: 1;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--crimson), var(--gold));
+    transform: translateX(-50%);
+  }
+
+  /* ── ERA HEADER ── */
+  .era-header {
+    text-align: center;
+    margin: 50px 0 20px;
+    position: relative;
+  }
+
+  .era-header::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .era-label {
+    display: inline-block;
+    background: var(--ink);
+    border: 2px solid var(--gold);
+    padding: 8px 24px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    position: relative;
+  }
+
+  /* ── EVENT CARD ── */
+  .event {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 30px);
+    margin-bottom: 30px;
+    animation: slideIn 0.5s ease both;
+    position: relative;
+  }
+
+  .event.right {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 30px);
+  }
+
+  .event.hidden { display: none; }
+
+  /* Dot on timeline */
+  .event::after {
+    content: '✦';
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 1rem;
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .event:hover::after {
+    color: var(--crimson);
+    transform: translateX(-50%) scale(1.5) rotate(45deg);
+  }
+
+  .card {
+    background: linear-gradient(135deg, rgba(26,10,0,0.95), rgba(107,15,15,0.3));
+    border: 1px solid rgba(201,146,42,0.4);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px;
+    max-width: 360px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event.right .card { border-left: none; border-right: 3px solid var(--crimson); }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,146,42,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 40px rgba(155,27,27,0.4), 0 0 0 1px rgba(201,146,42,0.2);
+    transform: translateY(-3px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-date {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-date::after { content: ''; flex: 1; height: 1px; background: rgba(201,146,42,0.3); }
+
+  .card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-body {
+    font-size: 0.88rem;
+    color: rgba(245,236,215,0.8);
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .card.expanded .card-body {
+    -webkit-line-clamp: unset;
+    display: block;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border: 1px solid;
+    letter-spacing: 0.08em;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .tag-ancient { border-color: var(--jade); color: #7ECBA1; }
+  .tag-imperial { border-color: var(--gold); color: var(--gold); }
+  .tag-mongol { border-color: #8B7355; color: #C4A87A; }
+  .tag-republic { border-color: var(--sky); color: #89BBDF; }
+  .tag-communist { border-color: var(--crimson); color: #E88080; }
+  .tag-modern { border-color: #7A5C99; color: #BFA0D9; }
+
+  .read-more {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-style: italic;
+    cursor: pointer;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,3,0,0.88);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: linear-gradient(160deg, #1A0A00, #2A0F0F);
+    border: 2px solid var(--gold);
+    max-width: 620px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+    animation: modalIn 0.3s ease;
+    box-shadow: 0 0 80px rgba(155,27,27,0.5);
+  }
+
+  .modal::before {
+    content: '故';
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 120px;
+    color: rgba(201,146,42,0.05);
+    pointer-events: none;
+  }
+
+  .modal-date {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+
+  .modal-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .modal-body {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(245,236,215,0.9);
+    border-top: 1px solid rgba(201,146,42,0.3);
+    padding-top: 20px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { background: var(--crimson); border-color: var(--crimson); color: white; }
+
+  /* ── QUIZ ── */
+  .quiz-section {
+    max-width: 700px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 30px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,146,42,0.3);
+  }
+
+  .quiz-card {
+    background: linear-gradient(135deg, rgba(26,10,0,0.9), rgba(107,15,15,0.2));
+    border: 1px solid rgba(201,146,42,0.4);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-q {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem;
+    color: var(--paper);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .quiz-options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .quiz-opt {
+    background: rgba(245,236,215,0.05);
+    border: 1px solid rgba(201,146,42,0.3);
+    color: var(--paper-dark);
+    padding: 12px 16px;
+    cursor: pointer;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    text-align: left;
+    transition: all 0.25s;
+    letter-spacing: 0.03em;
+  }
+
+  .quiz-opt:hover { background: rgba(155,27,27,0.2); border-color: var(--crimson); color: var(--paper); }
+  .quiz-opt.correct { background: rgba(45,107,74,0.3); border-color: var(--jade); color: #7ECBA1; }
+  .quiz-opt.wrong { background: rgba(155,27,27,0.3); border-color: var(--crimson); color: #E88080; }
+  .quiz-opt:disabled { cursor: default; }
+
+  .quiz-result {
+    margin-top: 12px;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--gold);
+    min-height: 20px;
+  }
+
+  .quiz-score {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .timeline::before { left: 20px; }
+    .event, .event.right { padding: 0 0 0 50px; justify-content: flex-start; }
+    .event::after { left: 20px; }
+    .card { max-width: 100%; border-left: 3px solid var(--gold) !important; border-right: none !important; }
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(245,236,215,0.4);
+    font-style: italic;
+    font-size: 1.1rem;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-subtitle">An Interactive Journey Through</div>
+  <h1 class="hero-title">
+    Chinese History
+    <span>中国历史</span>
+  </h1>
+  <p class="hero-desc">From the ancient Shang Dynasty to the modern era — explore over 3,700 years of civilisation, dynasties, and transformation.</p>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- FILTER -->
+<div class="era-filter">
+  <button class="filter-btn active" data-filter="all">All Eras</button>
+  <button class="filter-btn" data-filter="ancient">Ancient</button>
+  <button class="filter-btn" data-filter="imperial">Imperial</button>
+  <button class="filter-btn" data-filter="mongol">Mongol Rule</button>
+  <button class="filter-btn" data-filter="republic">Republic</button>
+  <button class="filter-btn" data-filter="communist">Communist</button>
+  <button class="filter-btn" data-filter="modern">Modern China</button>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search events, dynasties, figures…">
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline" id="timeline">
+
+  <!-- ANCIENT ERA -->
+  <div class="era-header" data-era="ancient"><span class="era-label">⟡ Ancient China ⟡</span></div>
+
+  <div class="event" data-era="ancient" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">ca 1700–1046 BC</div>
+      <div class="card-title">Shang Dynasty</div>
+      <div class="card-body">The first Chinese state with clear written records, the Shang Dynasty united much of north-central China. It marked the beginning of Chinese civilisation as we know it, with oracle bone script forming the earliest Chinese writing.</div>
+      <span class="card-tag tag-ancient">Ancient</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="ancient" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1045–ca 770 BC</div>
+      <div class="card-title">Zhou Dynasty</div>
+      <div class="card-body">The Zhou dynasty replaced the Shang as the dominant force across northern China. Under Zhou rule, the foundations of Chinese philosophy, including Confucianism and Taoism, began to emerge.</div>
+      <span class="card-tag tag-ancient">Ancient</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="ancient" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">ca 770 BC</div>
+      <div class="card-title">Eastern Zhou & Warring States</div>
+      <div class="card-body">The Zhou state collapsed into a loose association of warring states known as the Eastern Zhou. This era of conflict paradoxically became the "Hundred Schools of Thought," a golden age of Chinese philosophy and intellectual development.</div>
+      <span class="card-tag tag-ancient">Ancient</span>
+    </div>
+  </div>
+
+  <!-- IMPERIAL ERA -->
+  <div class="era-header" data-era="imperial"><span class="era-label">⟡ Imperial China ⟡</span></div>
+
+  <div class="event right" data-era="imperial" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">221–206 BC</div>
+      <div class="card-title">Qin Dynasty & First Emperor</div>
+      <div class="card-body">King Ying Zheng of Qin united much of the Chinese heartland for the first time, adopting the title "Qin Shihuangdi" — First Qin Emperor. He built the first Great Wall of China, standardised weights, measures and writing, but his empire quickly collapsed after his death. The legendary Terracotta Army was buried with him.</div>
+      <span class="card-tag tag-imperial">Imperial</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="imperial" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">206 BC – 220 AD</div>
+      <div class="card-title">Han Dynasty — The First Golden Age</div>
+      <div class="card-body">The first durable state governing the entire Chinese heartland. The Han dynasty ushered in China's first cultural golden age, growth in the money economy, and the promotion of Confucianism as state philosophy. Buddhism made its first inroads into China. The Silk Road trade flourished during this era.</div>
+      <span class="card-tag tag-imperial">Imperial</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="imperial" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">220–589 AD</div>
+      <div class="card-title">Age of Division</div>
+      <div class="card-body">The collapse of the Han state resulted in nearly four centuries of division between competing dynasties. Eventually reunited by the short-lived Sui dynasty. This era saw the start of the development of southern China and the spread of Buddhism throughout the land.</div>
+      <span class="card-tag tag-imperial">Imperial</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="imperial" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">618–907 AD</div>
+      <div class="card-title">Tang Dynasty — Second Golden Age</div>
+      <div class="card-body">The Tang dynasty united China for nearly three centuries in what is seen as the second high point of Chinese civilisation after the Han. The imperial sphere of influence reached Central Asia for the first time. Poetry, art, and culture flourished under emperors like Xuanzong. The empire became one of the most cosmopolitan in the world.</div>
+      <span class="card-tag tag-imperial">Imperial</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="imperial" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">960–1279 AD</div>
+      <div class="card-title">Song Dynasty — Classical Flourishing</div>
+      <div class="card-body">While weaker militarily and politically than the Tang, Song rule marked a high point of Chinese classical culture, with a flowering of literature, scientific innovation — including gunpowder, the compass, and movable type printing — and the adoption of Neo-Confucianism as the official state ideology.</div>
+      <span class="card-tag tag-imperial">Imperial</span>
+    </div>
+  </div>
+
+  <!-- MONGOL -->
+  <div class="era-header" data-era="mongol"><span class="era-label">⟡ Mongol Rule ⟡</span></div>
+
+  <div class="event" data-era="mongol" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1271–1368</div>
+      <div class="card-title">Yuan Dynasty — Mongol Conquest</div>
+      <div class="card-body">The Mongols conquered China and established their own Yuan Dynasty, founded by Kublai Khan, grandson of Genghis Khan. Marco Polo and other Westerners visited during this era. Beijing became the capital of a united China. The empire connected China to the vast Mongol trade network spanning Eurasia.</div>
+      <span class="card-tag tag-mongol">Mongol Rule</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="mongol" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1368 AD</div>
+      <div class="card-title">Ming Dynasty — Great Wall Completed</div>
+      <div class="card-body">The Ming Dynasty overthrew the Mongols and established a sophisticated agricultural economy, underpinning a strong centralised bureaucracy and military. The Great Wall of China was completed in the form seen today. Admiral Zheng He led extraordinary naval expeditions reaching Africa.</div>
+      <span class="card-tag tag-imperial">Imperial</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="mongol" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1644 AD</div>
+      <div class="card-title">Qing Dynasty — Empire at its Zenith</div>
+      <div class="card-body">The Manchu Qing Dynasty drove out the Ming. The Chinese empire reached its zenith with the annexation of Tibet, Mongolia, and present-day Xinjiang. In the 19th century, the Qing began a long decline as Western powers imposed "unequal treaties" creating foreign concessions in China's ports.</div>
+      <span class="card-tag tag-imperial">Imperial</span>
+    </div>
+  </div>
+
+  <!-- REPUBLIC -->
+  <div class="era-header" data-era="republic"><span class="era-label">⟡ The Republic ⟡</span></div>
+
+  <div class="event right" data-era="republic" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1899–1901</div>
+      <div class="card-title">The Boxer Rebellion</div>
+      <div class="card-body">The "Boxer Rebellion" in Northern China sought to stifle reforms in the Qing administration, drive out foreigners, and re-establish traditional rule. Defeated by foreign intervention, with Western powers, Russia, and Japan extracting further concessions from the weakened Qing government.</div>
+      <span class="card-tag tag-republic">Republic</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="republic" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1911–1912</div>
+      <div class="card-title">Founding of the Republic</div>
+      <div class="card-body">Military revolts by reform-minded officers led to the proclamation of the Republic of China under Sun Yat-sen and the abdication of the last Qing emperor, Puyi — ending over two millennia of imperial rule. The Republic struggled to consolidate power amid regional warlordism and the rise of the Communist Party.</div>
+      <span class="card-tag tag-republic">Republic</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="republic" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1925</div>
+      <div class="card-title">Chiang Kai-shek Rises</div>
+      <div class="card-body">The death of Sun Yat-sen brought Chiang Kai-shek to the fore. He broke with the Communists and confirmed the governing Kuomintang as a nationalist party, setting the stage for decades of civil conflict between the Nationalists and Communists.</div>
+      <span class="card-tag tag-republic">Republic</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="republic" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1931–1945</div>
+      <div class="card-title">Japanese Invasion</div>
+      <div class="card-body">Japan invaded and gradually occupied more and more of China, leading to immense suffering and millions of casualties. The Kuomintang and Communists nominally united against Japan in 1937. Civil war resumed after Japan's defeat in the Second World War, with the Communists ultimately prevailing.</div>
+      <span class="card-tag tag-republic">Republic</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="republic" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1934–1935</div>
+      <div class="card-title">The Long March</div>
+      <div class="card-body">Mao Zedong emerged as Communist leader during the party's "Long March" — a strategic retreat of over 9,000 kilometres to a new base in Shaanxi Province. This gruelling journey became a defining myth of Communist China, cementing Mao's position as paramount leader.</div>
+      <span class="card-tag tag-republic">Republic</span>
+    </div>
+  </div>
+
+  <!-- COMMUNIST -->
+  <div class="era-header" data-era="communist"><span class="era-label">⟡ Communist Victory ⟡</span></div>
+
+  <div class="event" data-era="communist" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1 October 1949</div>
+      <div class="card-title">People's Republic Founded</div>
+      <div class="card-body">Mao Zedong, having led the Communists to victory after more than 20 years of civil war, proclaimed the founding of the People's Republic of China from Tiananmen Gate. The Nationalists retreated to the island of Taiwan and set up a government there — a division that persists to this day.</div>
+      <span class="card-tag tag-communist">Communist</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="communist" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1958</div>
+      <div class="card-title">The Great Leap Forward</div>
+      <div class="card-body">Mao launched the "Great Leap Forward," a five-year economic plan. Farming was collectivised and labour-intensive industry introduced. The drive produced economic breakdown and was abandoned after two years. Disruption to agriculture was blamed for the deaths by starvation of tens of millions of people following poor harvests.</div>
+      <span class="card-tag tag-communist">Communist</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="communist" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1966–1976</div>
+      <div class="card-title">Cultural Revolution</div>
+      <div class="card-body">Mao's 10-year political and ideological campaign aimed at reviving revolutionary spirit produced massive social, economic, and political upheaval. Intellectuals were persecuted, historical artefacts destroyed, and millions suffered. The campaign ended with Mao's death in 1976 and the arrest of the "Gang of Four."</div>
+      <span class="card-tag tag-communist">Communist</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="communist" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1972</div>
+      <div class="card-title">Nixon Visits China</div>
+      <div class="card-body">US President Richard Nixon made his historic visit to China. Both countries declared a desire to normalise relations, a seismic shift in Cold War geopolitics. Diplomatic relations were formally established in 1979, opening a new era of engagement between the two superpowers.</div>
+      <span class="card-tag tag-communist">Communist</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="communist" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1976</div>
+      <div class="card-title">Death of Mao & Rise of Deng</div>
+      <div class="card-body">Mao Zedong died. The "Gang of Four," including Mao's widow Jiang Qing, jockeyed for power but were arrested and convicted of crimes against the state. From 1977, Deng Xiaoping emerged as the dominant figure and undertook far-reaching economic reforms that would transform China into an economic powerhouse.</div>
+      <span class="card-tag tag-communist">Communist</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="communist" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1989</div>
+      <div class="card-title">Tiananmen Square</div>
+      <div class="card-body">Troops opened fire on demonstrators who had camped for weeks in Tiananmen Square. The official death toll was 200, though many believe the true figure was far higher. International outrage led to widespread sanctions. Jiang Zemin took over as Communist Party general secretary from Zhao Ziyang, who had refused to support martial law.</div>
+      <span class="card-tag tag-communist">Communist</span>
+    </div>
+  </div>
+
+  <!-- MODERN -->
+  <div class="era-header" data-era="modern"><span class="era-label">⟡ Modern China ⟡</span></div>
+
+  <div class="event" data-era="modern" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">1997</div>
+      <div class="card-title">Hong Kong Returns</div>
+      <div class="card-body">After 156 years of British rule, Hong Kong reverted to Chinese control under the "one country, two systems" framework. The same year, Deng Xiaoping died aged 92. In 1999, Macao also reverted to Chinese rule, completing the return of former colonial territories.</div>
+      <span class="card-tag tag-modern">Modern</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="modern" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">2001</div>
+      <div class="card-title">China Joins the WTO</div>
+      <div class="card-body">China joined the World Trade Organisation in November 2001, marking its full integration into the global economy. Combined with previous open-door policies, this accelerated China's extraordinary economic growth, lifting hundreds of millions out of poverty and transforming China into the world's factory.</div>
+      <span class="card-tag tag-modern">Modern</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="modern" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">2003</div>
+      <div class="card-title">China in Space</div>
+      <div class="card-body">China launched its first manned spacecraft: astronaut Yang Liwei was sent into space by a Long March 2F rocket, making China only the third country to achieve human spaceflight independently. China launched its first moon orbiter in 2007 and completed its first spacewalk in 2008 during Shenzhou VII.</div>
+      <span class="card-tag tag-modern">Modern</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="modern" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">2008</div>
+      <div class="card-title">Beijing Olympic Games</div>
+      <div class="card-body">Beijing hosted the 2008 Olympic Games, a showcase of China's rise as a global power. The Games were preceded by a massive earthquake in Sichuan province that killed tens of thousands, and unrest in Tibet. China's first spacewalk occurred the same year. The government also announced a $586 billion stimulus package amid the global financial crisis.</div>
+      <span class="card-tag tag-modern">Modern</span>
+    </div>
+  </div>
+
+  <div class="event" data-era="modern" data-side="left">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">2011</div>
+      <div class="card-title">World's Second-Largest Economy</div>
+      <div class="card-body">China formally overtook Japan to become the world's second-largest economy. Earlier, in 1992, the IMF had ranked China's economy as third largest in the world. China's rise from a largely agrarian economy to a global economic superpower in just decades stands as one of history's most remarkable transformations.</div>
+      <span class="card-tag tag-modern">Modern</span>
+    </div>
+  </div>
+
+  <div class="event right" data-era="modern" data-side="right">
+    <div class="card" onclick="openModal(this)">
+      <div class="card-date">2012–2013</div>
+      <div class="card-title">Xi Jinping Takes Power</div>
+      <div class="card-body">Vice-President Xi Jinping was named head of the ruling Communist Party in November 2012, replacing Jiang Zemin. In March 2013, the National People's Congress elected Xi as president, completing the once-in-a-decade transfer of power. He immediately launched an anti-corruption drive and efficiency campaign. In November 2013, the Party announced plans to relax the one-child policy.</div>
+      <span class="card-tag tag-modern">Modern</span>
+    </div>
+  </div>
+
+  <div class="no-results" id="noResults">No events found. Try a different search term.</div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="quiz-section">
+  <div class="section-title">⟡ Test Your Knowledge ⟡</div>
+  <div id="quizContainer"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-date" id="modalDate"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  // ── QUIZ DATA ──
+  const quizData = [
+    {
+      q: "Which dynasty built the first Great Wall of China?",
+      opts: ["Han Dynasty", "Ming Dynasty", "Qin Dynasty", "Zhou Dynasty"],
+      ans: 2,
+      exp: "The Qin dynasty under the First Emperor built the earliest Great Wall, though the wall seen today was completed during the Ming dynasty."
+    },
+    {
+      q: "What was the 'Long March'?",
+      opts: ["A grand procession of the Emperor", "The Communists' 9,000 km strategic retreat", "A Japanese military invasion route", "The Silk Road trade expedition"],
+      ans: 1,
+      exp: "The Long March (1934–35) was the Communist Party's gruelling strategic retreat of over 9,000 km, during which Mao Zedong emerged as the undisputed leader."
+    },
+    {
+      q: "Which Mongol ruler founded the Yuan Dynasty in China?",
+      opts: ["Genghis Khan", "Timur", "Kublai Khan", "Ögedei Khan"],
+      ans: 2,
+      exp: "Kublai Khan, grandson of Genghis Khan, conquered China and established the Yuan Dynasty, ruling from Beijing."
+    },
+    {
+      q: "On what date was the People's Republic of China proclaimed?",
+      opts: ["1 January 1950", "1 October 1949", "4 May 1945", "1 September 1948"],
+      ans: 1,
+      exp: "Mao Zedong proclaimed the founding of the People's Republic of China on 1 October 1949 — a date celebrated today as National Day."
+    },
+    {
+      q: "Which dynasty is known as the second 'golden age' of Chinese civilisation?",
+      opts: ["Song Dynasty", "Ming Dynasty", "Tang Dynasty", "Qing Dynasty"],
+      ans: 2,
+      exp: "The Tang Dynasty (618–907 AD) is considered the second golden age, after the Han. It was a period of cosmopolitan culture, great poetry, and imperial expansion."
+    },
+    {
+      q: "What was Mao's 'Great Leap Forward'?",
+      opts: ["A military expansion into Southeast Asia", "A five-year economic plan that led to catastrophic famine", "A space exploration programme", "A cultural renaissance promoting the arts"],
+      ans: 1,
+      exp: "The Great Leap Forward (1958) was a disastrous economic plan that collectivised farming and introduced labour-intensive industry, leading to economic breakdown and the deaths by starvation of tens of millions."
+    }
+  ];
+
+  let scores = { correct: 0, answered: 0 };
+  let answered = {};
+
+  function buildQuiz() {
+    const container = document.getElementById('quizContainer');
+    quizData.forEach((q, i) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-card';
+      div.innerHTML = `
+        <div class="quiz-q">${i + 1}. ${q.q}</div>
+        <div class="quiz-options">
+          ${q.opts.map((o, j) => `<button class="quiz-opt" onclick="answer(${i}, ${j}, this)">${o}</button>`).join('')}
+        </div>
+        <div class="quiz-result" id="qr-${i}"></div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function answer(qi, optIdx, btn) {
+    if (answered[qi]) return;
+    answered[qi] = true;
+    scores.answered++;
+    const q = quizData[qi];
+    const allBtns = btn.closest('.quiz-options').querySelectorAll('.quiz-opt');
+    allBtns.forEach(b => b.disabled = true);
+    allBtns[q.ans].classList.add('correct');
+    const result = document.getElementById('qr-' + qi);
+    if (optIdx === q.ans) {
+      scores.correct++;
+      btn.classList.add('correct');
+      result.textContent = '✦ Correct! ' + q.exp;
+      result.style.color = '#7ECBA1';
+    } else {
+      btn.classList.add('wrong');
+      result.textContent = '✦ ' + q.exp;
+      result.style.color = '#E88080';
+    }
+    if (scores.answered === quizData.length) {
+      const pct = Math.round((scores.correct / quizData.length) * 100);
+      document.getElementById('quizScore').innerHTML =
+        `你得了 ${scores.correct} / ${quizData.length} — ${pct}% <br><em style="font-size:0.85rem;color:var(--gold);">${pct >= 80 ? '优秀！Excellent mastery of Chinese history!' : pct >= 50 ? '不错！Good effort — keep exploring the timeline!' : '继续学习！Keep reading — there is much to discover.'}</em>`;
+    }
+  }
+
+  // ── MODAL ──
+  function openModal(card) {
+    document.getElementById('modalDate').textContent = card.querySelector('.card-date').textContent;
+    document.getElementById('modalTitle').textContent = card.querySelector('.card-title').textContent;
+    document.getElementById('modalBody').textContent = card.querySelector('.card-body').textContent;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── FILTER ──
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      filterEvents(filter, document.getElementById('searchInput').value);
+    });
+  });
+
+  // ── SEARCH ──
+  document.getElementById('searchInput').addEventListener('input', e => {
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+    filterEvents(activeFilter, e.target.value);
+  });
+
+  function filterEvents(era, search) {
+    const events = document.querySelectorAll('.event');
+    const eraHeaders = document.querySelectorAll('.era-header');
+    const searchLower = search.toLowerCase();
+    let anyVisible = false;
+
+    // Track which eras have visible events
+    const visibleEras = new Set();
+
+    events.forEach(ev => {
+      const evEra = ev.dataset.era;
+      const text = ev.textContent.toLowerCase();
+      const eraMatch = era === 'all' || evEra === era;
+      const searchMatch = !search || text.includes(searchLower);
+
+      if (eraMatch && searchMatch) {
+        ev.classList.remove('hidden');
+        visibleEras.add(evEra);
+        anyVisible = true;
+      } else {
+        ev.classList.add('hidden');
+      }
+    });
+
+    eraHeaders.forEach(h => {
+      const hEra = h.dataset.era;
+      h.style.display = visibleEras.has(hEra) ? '' : 'none';
+    });
+
+    document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+  }
+
+  // ── INIT ──
+  buildQuiz();
+</script>
+</body>
+</html>
